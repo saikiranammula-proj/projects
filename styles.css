@@ -1,0 +1,61 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,.08);
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: #1a73e8;
+}
+
+.nav-link {
+    color: #5f6368;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1973&q=80');
+    background-size: cover;
+    color: #fff;
+    padding: 100px 0;
+}
+
+.estimator-form {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.btn-estimate {
+    background-color: #1a73e8;
+    border-color: #1a73e8;
+    color: #fff;
+}
+
+.btn-estimate:hover {
+    background-color: #185abc;
+    border-color: #185abc;
+}
+
+h1, h2, h3 {
+    color: #1a73e8;
+}
+
+.table-responsive {
+    margin-top: 20px;
+}
+
+.table th {
+    background-color: #1a73e8;
+    color: #fff;
+}
+
+.fas {
+    color: #1a73e8;
+    margin-right: 5px;
+}

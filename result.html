@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimated Price</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">RealEstate Housing Price Estimator</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact : sxa76060@ucmo.edu</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8">                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h2 class="card-title">Estimated Price: ${{ estimated_price }}</h2>
+                        <p class="card-text">Model Used: {{ model_name }}</p>
+                        <h3 class="mt-4">Property Details</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><i class="fas fa-map-marker-alt"></i> Zip Code: {{ user_inputs['zipcode'] }}</p>
+                                <p><i class="fas fa-bed"></i> Beds: {{ user_inputs['beds'] }}</p>
+                                <p><i class="fas fa-bath"></i> Baths: {{ user_inputs['baths'] }}</p>
+                                <p><i class="fas fa-vector-square"></i> Square Feet: {{ user_inputs['sqft'] }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><i class="fas fa-chart-area"></i> Lot Size: {{ user_inputs['lot_size'] }}</p>
+                                <p><i class="fas fa-calendar-alt"></i> Year Built: {{ user_inputs['year_built'] }}</p>
+                                <p><i class="fas fa-home"></i> Property Type: {{ user_inputs['property_type'] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="mb-3">Similar Properties</h3>
+                {% set image_urls = [
+                    "https://img.freepik.com/free-photo/photorealistic-house-with-wooden-architecture-timber-structure_23-2151302742.jpg",
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdcNS9CH02hgOQS5zEcUeClLa7IoOSu9sK-w&s",
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkH-jP56CcMfWVhrjdV_G3D7YacIQTHED4aw&s",
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxfroG4LDNzeMMfJ4TP1_2CednKBKoSPOpwg&s",
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZgnB5inI9L4ZdJ8Y4Yj_AE-499ECDhpjoCg&s"
+                ] %}
+                {% for property in similar_properties %}
+                <div class="card mb-3">
+                    <div class="row no-gutters">
+                        <div class="col-md-4">
+                            <img src="{{ image_urls[loop.index0] }}" class="card-img" alt="Property Image">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title">${{ "{:,.0f}".format(property['PRICE']) }}</h5>
+                                <p class="card-text">
+                                    <span class="mr-3"><i class="fas fa-bed"></i> {{ property['BEDS'] }} bd</span>
+                                    <span class="mr-3"><i class="fas fa-bath"></i> {{ property['BATHS'] }} ba</span>
+                                    <span><i class="fas fa-vector-square"></i> {{ property['SQUARE FEET'] }} sqft</span>
+                                </p>
+                                <p class="card-text">{{ property['ADDRESS'] }}, {{ property['CITY'] }}, {{ property['STATE OR PROVINCE'] }} {{ property['ZIP OR POSTAL CODE'] }}</p>
+                                <p class="card-text"><small class="text-muted">Year Built: {{ property['YEAR BUILT'] }}</small></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Get a New Estimate</h5>
+                        <p class="card-text">Want to estimate the value of another property?</p>
+                        <a href="{{ url_for('index') }}" class="btn btn-primary">Start New Estimate</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

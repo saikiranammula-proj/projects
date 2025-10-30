@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housing Price Estimator</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">Real Estate Housing Price Estimator</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto"> 
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact : sxa76060@ucmo.edu</a>
+                    </li>                  
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero text-center">
+        <h1>Discover Your Property's Value</h1>
+        <p class="lead">Get an instant estimate for any home in the Kansas City</p>
+    </div>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <div class="estimator-form">
+                    <h2 class="text-center mb-4">Property Price Estimator</h2>
+                    <form action="{{ url_for('estimate') }}" method="post">
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="zipcode"><i class="fas fa-map-marker-alt"></i> Zip Code</label>
+                                <select class="form-control" id="zipcode" name="zipcode">
+                                    {% for zipcode in zipcodes %}
+                                        <option value="{{ zipcode }}">{{ zipcode }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="property_type"><i class="fas fa-home"></i> Property Type</label>
+                                <select class="form-control" id="property_type" name="property_type">
+                                    {% for type in property_types %}
+                                        <option value="{{ type }}">{{ type }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-4">
+                                <label for="beds"><i class="fas fa-bed"></i> Beds</label>
+                                <select class="form-control" id="beds" name="beds">
+                                    {% for i in range(1, 31) %}
+                                        <option value="{{ i }}">{{ i }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="baths"><i class="fas fa-bath"></i> Baths</label>
+                                <select class="form-control" id="baths" name="baths">
+                                    {% for i in range(1, 21) %}
+                                        <option value="{{ i/2 }}">{{ i/2 }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="year_built"><i class="fas fa-calendar-alt"></i> Year Built</label>
+                                <select class="form-control" id="year_built" name="year_built">
+                                    {% for year in range(1900, 2025) %}
+                                        <option value="{{ year }}">{{ year }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="sqft"><i class="fas fa-vector-square"></i> Square Feet</label>
+                                <input type="number" class="form-control" id="sqft" name="sqft" required>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="lot_size"><i class="fas fa-chart-area"></i> Lot Size</label>
+                                <input type="number" class="form-control" id="lot_size" name="lot_size" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-estimate btn-lg btn-block">Get Estimate</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
